@@ -1,0 +1,85 @@
+site_name: Kr4mpus OffSec Notes
+site_description: Red team, pentest & CTF knowledge base
+site_author: Nguyen Quoc Huy (Kr4mpus)
+repo_url: https://github.com/nqh1004/offsec-notes
+repo_name: nqh1004/offsec-notes
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+    - scheme: default
+      primary: deep purple
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+  - attr_list
+  - md_in_html
+
+plugins:
+  - search
+  - tags
+
+nav:
+  - Home: index.md
+  - Windows Internals & PrivEsc:
+      - Overview: windows-internals/index.md
+      - Windows Authentication (NTLM/Kerberos/SSPI/LSA): windows-internals/windows-authentication.md
+      - Weak Service Permissions: windows-internals/weak-service-permissions.md
+      - Unquoted Service Path: windows-internals/unquoted-service-path.md
+  - Red Team Techniques:
+      - Overview: red-team/index.md
+      - DLL Sideloading (charmap.exe case study): red-team/dll-sideloading.md
+      - Pass-the-Hash over SMB2/NTLM: red-team/pass-the-hash.md
+      - COM/DCOM/RPC Abuse: red-team/com-dcom-rpc.md
+      - WMI Abuse & Persistence: red-team/wmi-abuse.md
+  - Web Application Security:
+      - Overview: web-security/index.md
+      - OWASP Top 10 Notes: web-security/owasp-top-10.md
+  - CTF Writeups:
+      - Overview: ctf-writeups/index.md
+      - 'HTB: Support (AD attack chain)': ctf-writeups/htb-support.md
+  - Tools I Built:
+      - Overview: tools/index.md
+      - wmi_remote.cpp: tools/wmi-remote.md
+      - SayHello (DCOM over named pipe): tools/sayhello-rpc.md
+      - Task Scheduler COM CLI: tools/task-scheduler-com.md
+      - PTH Tool (BCrypt HMAC-MD5): tools/pth-tool.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/nqh1004
